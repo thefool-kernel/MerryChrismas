@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#3483fa">
+  <meta name="description" content="Lista de desejos para Amigo Secreto — Mercado Livre">
+  <title>Amigo Secreto · Lista de Desejos</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --ml-blue: #3483fa;
+      --ml-blue-dark: #2968c8;
+      --red: #b92b27;
+      --red-dark: #8e1f1c;
+      --green: #1e7e34;
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --text: #2d2a26;
+      --text-light: #6b6560;
+      --border: #e8e0d8;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --red: #e74c3c;
+        --bg: #1a1714;
+        --surface: #25211d;
+        --text: #f0ebe6;
+        --text-light: #a89f96;
+        --border: #3a342e;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.5;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--safe-top) + 14px) 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--red);
+    }
+
+    .btn-copy-all {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: clamp(0.7rem, 2.8vw, 0.8rem);
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-copy-all:active { background: var(--border); }
+
+    /* ============ CONTEÚDO ============ */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--safe-bottom) + 32px);
+    }
+
+    .intro {
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: clamp(18px, 4vw, 26px);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro h2 {
+      font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .intro p {
+      font-size: clamp(0.82rem, 3vw, 0.95rem);
+      opacity: 0.94;
+      line-height: 1.55;
+    }
+
+    /* ============ GRID ============ */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+    }
+
+    /* ============ CARD ============ */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, opacity 0.25s;
+      border: 1px solid var(--border);
+    }
+
+    .card:active { transform: scale(0.985); }
+
+    .card.comprado {
+      opacity: 0.55;
+      order: 99;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s;
+    }
+
+    .card-img-wrap .img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      background: linear-gradient(135deg, #fff5e1, #fde5c4);
+      color: #c87e24;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card-img-wrap .img-fallback {
+        background: linear-gradient(135deg, #3a2e1f, #2a231a);
+        color: #d4a017;
+      }
+    }
+
+    .card-img-wrap.no-img img { display: none; }
+    .card-img-wrap.no-img .img-fallback { display: flex; }
+
+    /* Selo "COMPRADO" sobre a foto */
+    .card.comprado .card-img-wrap::after {
+      content: "✓ COMPRADO";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 126, 52, 0.78);
+      color: #fff;
+      font-weight: 800;
+      font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+      letter-spacing: 0.08em;
+      z-index: 1;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-name {
+      font-size: clamp(0.9rem, 3.4vw, 1rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      word-break: break-word;
+      margin: 0;
+    }
+
+    /* BOTÃO DE COMPRA — destaque principal */
+    .btn-comprar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--ml-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(0.85rem, 3.2vw, 0.95rem);
+      border-radius: 12px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: auto;
+    }
+
+    .btn-comprar:active {
+      background: var(--ml-blue-dark);
+      transform: scale(0.98);
+    }
+
+    .btn-comprar .icon { font-size: 1.1em; line-height: 1; }
+
+    /* Botão secundário "marcar comprado" */
+    .btn-marcar {
+      width: 100%;
+      padding: 8px 12px;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-light);
+      font-size: clamp(0.72rem, 2.8vw, 0.8rem);
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn-marcar:active { background: var(--border); }
+
+    .btn-marcar.ativo {
+      background: #e8f5e9;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-marcar.ativo {
+        background: rgba(30, 126, 52, 0.2);
+        color: #4caf50;
+      }
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px calc(var(--safe-bottom) + 24px);
+      text-align: center;
+      font-size: clamp(0.7rem, 2.8vw, 0.78rem);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ============ TOAST ============ */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 24px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      white-space: nowrap;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============ AJUSTES FINOS ============ */
+    @media (max-width: 360px) {
+      header { padding-left: 12px; padding-right: 12px; }
+      main   { padding-left: 12px; padding-right: 12px; }
+      .grid  { gap: 10px; }
+      .card-body { padding: 12px; }
+    }
+
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <span class="logo-icon" aria-hidden="true">🎁</span>
+        <h1>Amigo Secreto</h1>
+      </div>
+      <button class="btn-copy-all" id="btnCopyAll" type="button" aria-label="Copiar todos os links">
+        <span aria-hidden="true">🔗</span>
+        <span>Copiar lista</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="introTitle">
+      <h2 id="introTitle">Lista de desejos 🎄</h2>
+      <p>
+        Toque em <strong>🛒 Comprar no Mercado Livre</strong> para abrir o produto em uma nova aba.
+        Marque como comprado para evitar que outra pessoa escolha o mesmo presente.
+      </p>
+    </section>
+
+    <div class="grid" id="productGrid" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    Feito com 🎅 para o Amigo Secreto • <span id="anoAtual"></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==========================================================
+         PRODUTOS — EDITE AQUI
+         Substitua "nome" e "imagem" pelos dados reais.
+         - nome:    texto exibido abaixo da foto
+         - imagem:  URL direta da imagem (https://...jpg/png/webp)
+         - link:    link do Mercado Livre (não altere a não ser
+                    que o produto mude)
+         ========================================================== */
+      const PRODUTOS = [
+        { id: "p01", nome: "Pelúcia Umbreon Pokémon 20cm Eeveelution", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_682330-MLB121156669031_112026-F-pelucia-umbreon-pokemon-20cm-eeveelution.webp", link: "https://meli.la/2KEhd9L" },
+        { id: "p02", nome: "Neon genesis evangelion collector's edition vol. 04 - Sadamoto, Yoshiyuki - Companhia das Letras - Capa Mole", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_917858-MLA113421182357_062026-F.webp", link: "https://meli.la/2vzg9tK" },
+        { id: "p05", nome: "Neon genesis evangelion collector's edition vol. 06 - Sadamoto, Yoshiyuki - Companhia das Letras - Capa Mole", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_650124-MLA82164228240_022025-F.webp", link: "https://meli.la/1Xyp54U" },
+        { id: "p04", nome: "Neon genesis evangelion collector's edition vol. 07 - Sadamoto, Yoshiyuki - Companhia das Letras - Capa Mole", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_926569-MLA113421068111_062026-F.webp", link: "https://meli.la/1Pi9vN3" },
+        { id: "p03", nome: "Neon Genesis Evangelion Collector's Edition Vol. 05 - Sadamoto, Yoshiyuki - Companhia das Letras - Capa Mole", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_910686-MLA80884442539_112024-F-neon-genesis-evangelion-collectors-edition-vol-05--manga--editora-jbc.webp", link: "https://meli.la/2ALCEwQ" },
+        { id: "p06", nome: "Luva De Boxe Muay Thai Kickboxing Olimpo Esportes", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_639611-MLB121389707782_122026-F-luva-de-boxe-muay-thai-kickboxing-olimpo-esportes.webp", link: "https://meli.la/2P28aw3" },
+        { id: "p07", nome: "Luva De Boxe Muaythai E Kickboxing Rhino - Preço De Fabrica", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_887208-MLB117325625868_102026-F-luva-de-boxe-muaythai-e-kickboxing-rhino-preco-de-fabrica.webp", link: "https://meli.la/2WZgLez" },
+        { id: "p08", nome: "Bola De Agilidade Teto Solo Four Masters Boxe Muay Thai Mma", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_652238-MLB112697939524_062026-F-bola-de-agilidade-teto-solo-four-masters--boxe-muay-thai-mma.webp", link: "https://meli.la/1xoRMGW" },
+        { id: "p09", nome: "Bola Teto Solo Kaemy Costurada Cor Vermelho", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_994146-MLA95965492851_102025-F.webp", link: "https://meli.la/1YkVk8K" },
+        { id: "p10", nome: "Leitor De Mp3 Mp4 Player Bluetooth Rádio Fm Type-c 1,77 Inch", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_668254-MLB121187296863_112026-F-leitor-de-mp3-mp4-player-bluetooth-radio-fm-typec-177-inch.webp", link: "https://meli.la/2WZ7Rjr" },
+        { id: "p11", nome: "Caixa De Som Bluetooth Essential Sound GO i2GO 10w Rms Resistente à Água e até 8h de Bateria", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_859999-MLU76394655704_052024-F.webp", link: "https://meli.la/32xYkpV" },
+        { id: "p12", nome: "Carregador Portátil Turbo 22.5w Power Bank 10.000mah Universal Externa Cor Preto Inova", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_813119-MLA121278064428_122026-F.webp", link: "https://meli.la/2HWcyCi" },
+        { id: "p13", nome: "Caixa de Som Bluetooth Inova Portátil 20W com Rádio FM e Luzes RGB Azul", imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_628582-MLA100033536539_122025-F.webp", link: "https://meli.la/2B18cmB" }
+      ];
+
+      /* ==========================================================
+         ESTADO (apenas "comprado" persiste)
+         ========================================================== */
+      const STORAGE_KEY = "amigoSecretoCompras_v3";
+
+      let comprados = {};
+
+      try {
+        comprados = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        comprados = {};
+      }
+
+      /* ==========================================================
+         DOM
+         ========================================================== */
+      const grid       = document.getElementById("productGrid");
+      const btnCopyAll = document.getElementById("btnCopyAll");
+      const toastEl    = document.getElementById("toast");
+      document.getElementById("anoAtual").textContent = new Date().getFullYear();
+
+      /* ==========================================================
+         HELPERS
+         ========================================================== */
+      function salvar() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(comprados));
+        } catch (e) { /* modo privado — ignora */ }
+      }
+
+      function mostrarToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(mostrarToast._t);
+        mostrarToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function copiarTexto(texto) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(texto);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement("textarea");
+          ta.value = texto;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); resolve(); }
+          catch (err) { reject(err); }
+          finally { document.body.removeChild(ta); }
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/`/g, "&#96;");
+      }
+
+      /* ==========================================================
+         RENDERIZAÇÃO
+         ========================================================== */
+      function renderizar() {
+        const produtos = PRODUTOS.slice();
+
+        // Comprados vão para o final
+        produtos.sort((a, b) => {
+          const ca = comprados[a.id] ? 1 : 0;
+          const cb = comprados[b.id] ? 1 : 0;
+          return ca - cb;
+        });
+
+        grid.innerHTML = produtos.map(p => {
+          const comprado  = !!comprados[p.id];
+          const temImagem = p.imagem && p.imagem.trim() !== "";
+
+          return `
+          <article class="card ${comprado ? "comprado" : ""}" data-id="${p.id}">
+            <div class="card-img-wrap ${temImagem ? "" : "no-img"}">
+              ${temImagem
+                ? `<img
+                     src="${escapeAttr(p.imagem)}"
+                     alt="${escapeAttr(p.nome)}"
+                     loading="lazy"
+                     decoding="async"
+                     referrerpolicy="no-referrer"
+                     onerror="this.parentElement.classList.add('no-img')">`
+                : ""
+              }
+              <div class="img-fallback" aria-hidden="true">🎁</div>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-name">${escapeHtml(p.nome)}</h3>
+
+              <a
+                class="btn-comprar"
+                href="${escapeAttr(p.link)}"
+                target="_blank"
+                rel="noopener noreferrer">
+                <span class="icon" aria-hidden="true">🛒</span>
+                Comprar no Mercado Livre
+              </a>
+
+              <button
+                class="btn-marcar ${comprado ? "ativo" : ""}"
+                type="button"
+                data-action="comprar"
+                data-id="${p.id}">
+                ${comprado ? "✓ Comprado" : "Marcar como comprado"}
+              </button>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      /* ==========================================================
+         AÇÕES
+         ========================================================== */
+      grid.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+
+        if (btn.dataset.action === "comprar") {
+          const id = btn.dataset.id;
+          comprados[id] = !comprados[id];
+          salvar();
+          renderizar();
+          mostrarToast(comprados[id] ? "Marcado como comprado ✔️" : "Disponível novamente 🎁");
+        }
+      });
+
+      /* ==========================================================
+         COPIAR LISTA
+         ========================================================== */
+      btnCopyAll.addEventListener("click", () => {
+        const linhas = PRODUTOS
+          .map(p => `• ${p.nome}\n  ${p.link}`)
+          .join("\n\n");
+
+        copiarTexto(linhas)
+          .then(() => mostrarToast("Lista completa copiada! 📋"))
+          .catch(() => mostrarToast("Não foi possível copiar."));
+      });
+
+      /* ==========================================================
+         INICIALIZAÇÃO
+         ========================================================== */
+      renderizar();
+    })();
+  </script>
+</body>
+</html>
